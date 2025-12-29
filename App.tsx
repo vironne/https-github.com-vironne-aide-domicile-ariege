@@ -88,4 +88,21 @@ const App: React.FC = () => {
         )}
       </main>
       
-      <
+      <footer className="py-12 border-t border-slate-100 bg-white">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-slate-400 text-sm">
+          <div className="flex items-center space-x-2 mb-4 md:mb-0">
+            <div className="w-6 h-6 rounded bg-black flex items-center justify-center text-white font-bold text-[10px]">O</div>
+            <span className="font-semibold text-slate-900">Orchestra Intelligence</span>
+          </div>
+          <div className="flex space-x-8">
+            <a href="#" className="hover:text-blue-600 transition-colors">Politique de confidentialité</a>
+            <a href="#" className="hover:text-blue-600 transition-colors">Mention légales</a>
+            <a href="#" className="hover:text-blue-600 transition-colors">Documentation</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;

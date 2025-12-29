@@ -7,10 +7,46 @@ interface BriqueDetailProps {
   onBack: () => void;
 }
 
+const colorVariants: Record<string, { 
+  bg: string, 
+  text: string, 
+  light: string, 
+  border: string, 
+  hover: string,
+  accent: string 
+}> = {
+  'blue-600': { 
+    bg: 'bg-blue-600', 
+    text: 'text-blue-600', 
+    light: 'bg-blue-50', 
+    border: 'border-blue-100',
+    hover: 'hover:bg-blue-50',
+    accent: 'text-blue-600'
+  },
+  'indigo-600': { 
+    bg: 'bg-indigo-600', 
+    text: 'text-indigo-600', 
+    light: 'bg-indigo-50', 
+    border: 'border-indigo-100',
+    hover: 'hover:bg-indigo-50',
+    accent: 'text-indigo-600'
+  },
+  'slate-800': { 
+    bg: 'bg-slate-800', 
+    text: 'text-slate-800', 
+    light: 'bg-slate-50', 
+    border: 'border-slate-100',
+    hover: 'hover:bg-slate-50',
+    accent: 'text-slate-800'
+  }
+};
+
 const ScenarioCard: React.FC<{ scenario: Scenario; color: string }> = ({ scenario, color }) => {
+  const variant = colorVariants[color] || colorVariants['blue-600'];
+
   return (
     <div className="bg-white rounded-[2.5rem] card-shadow overflow-hidden mb-16 border border-slate-50">
-      <div className={`p-8 md:p-12 border-b border-slate-50`}>
+      <div className="p-8 md:p-12 border-b border-slate-50">
         <h3 className="text-3xl font-bold text-slate-900 mb-2">{scenario.title}</h3>
         <p className="text-xl text-slate-500 font-light italic">{scenario.subtitle}</p>
       </div>
@@ -26,7 +62,7 @@ const ScenarioCard: React.FC<{ scenario: Scenario; color: string }> = ({ scenari
             {scenario.before.steps.map((step, i) => (
               <li key={i} className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-slate-300 mt-2 flex-shrink-0"></span>
-                <span className="text-slate-600 text-sm">{step}</span>
+                <span className="text-slate-600 text-sm leading-relaxed">{step}</span>
               </li>
             ))}
           </ul>
@@ -34,7 +70,7 @@ const ScenarioCard: React.FC<{ scenario: Scenario; color: string }> = ({ scenari
 
         {/* AFTER */}
         <div className="p-8 md:p-12 border-l border-slate-50">
-          <h4 className={`text-lg font-bold text-${color} mb-6`}>
+          <h4 className={`text-lg font-bold ${variant.accent} mb-6`}>
             {scenario.after.title}
           </h4>
           
@@ -44,7 +80,7 @@ const ScenarioCard: React.FC<{ scenario: Scenario; color: string }> = ({ scenari
               <ul className="space-y-3">
                 {scenario.after.internalSteps.map((step, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <svg className={`w-4 h-4 text-${color} mt-0.5`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
+                    <svg className={`w-4 h-4 ${variant.accent} mt-0.5`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
                     <span className="text-slate-700 text-sm">{step}</span>
                   </li>
                 ))}
@@ -55,7 +91,7 @@ const ScenarioCard: React.FC<{ scenario: Scenario; color: string }> = ({ scenari
               <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">{scenario.after.userTitle}</p>
               <div className="space-y-2">
                 {scenario.after.userSteps.map((step, i) => (
-                  <div key={i} className={`p-3 rounded-xl bg-${color}/5 border border-${color}/10 text-sm font-medium text-slate-800`}>
+                  <div key={i} className={`p-3 rounded-xl ${variant.light} border ${variant.border} text-sm font-medium text-slate-800`}>
                     👉 {step}
                   </div>
                 ))}
@@ -75,9 +111,9 @@ const ScenarioCard: React.FC<{ scenario: Scenario; color: string }> = ({ scenari
         </div>
       </div>
 
-      <div className={`p-8 md:p-10 bg-${color}/5 border-t border-${color}/10`}>
+      <div className={`p-8 md:p-10 ${variant.light} border-t ${variant.border}`}>
         <div className="flex flex-wrap items-center gap-6">
-          <span className="text-lg font-bold">🎯 Résultat concret</span>
+          <span className="text-lg font-bold text-slate-900">🎯 Résultat concret</span>
           <div className="flex flex-wrap gap-3">
             {scenario.result.map((res, i) => (
               <span key={i} className="px-4 py-1.5 rounded-full bg-white border border-slate-100 text-slate-700 text-sm font-semibold shadow-sm">
@@ -92,6 +128,8 @@ const ScenarioCard: React.FC<{ scenario: Scenario; color: string }> = ({ scenari
 };
 
 const BriqueDetail: React.FC<BriqueDetailProps> = ({ brique, onBack }) => {
+  const variant = colorVariants[brique.color] || colorVariants['blue-600'];
+
   return (
     <div className="max-w-6xl mx-auto px-6 animate-in fade-in slide-in-from-bottom-10 duration-700">
       <button 
@@ -99,11 +137,11 @@ const BriqueDetail: React.FC<BriqueDetailProps> = ({ brique, onBack }) => {
         className="mb-12 flex items-center space-x-2 text-slate-400 hover:text-slate-900 transition-colors group"
       >
         <svg className="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path></svg>
-        <span className="text-sm font-medium">Retour au catalogue</span>
+        <span className="text-sm font-medium">Retour à l'écosystème</span>
       </button>
 
       <header className="mb-20">
-        <div className={`inline-flex items-center space-x-3 px-4 py-2 rounded-full bg-${brique.lightColor} text-${brique.color} mb-8`}>
+        <div className={`inline-flex items-center space-x-3 px-4 py-2 rounded-full ${variant.light} ${variant.accent} mb-8`}>
           <span className="text-xs font-bold uppercase tracking-widest">{brique.number}</span>
         </div>
         <h1 className="text-5xl md:text-6xl font-bold tracking-tight mb-6 text-slate-900 leading-tight">{brique.title}</h1>
@@ -116,8 +154,8 @@ const BriqueDetail: React.FC<BriqueDetailProps> = ({ brique, onBack }) => {
         <div className="lg:col-span-2 space-y-12">
           <section>
             <h2 className="text-2xl font-bold text-slate-900 mb-8 flex items-center space-x-3">
-              <span className={`w-2 h-8 bg-${brique.color} rounded-full`}></span>
-              <span>Fonctionnalités Clés</span>
+              <span className={`w-2 h-8 ${variant.bg} rounded-full`}></span>
+              <span>Composants de la Solution</span>
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {brique.features.map(f => (
@@ -131,13 +169,13 @@ const BriqueDetail: React.FC<BriqueDetailProps> = ({ brique, onBack }) => {
         </div>
 
         <div className="space-y-8">
-          <div className={`p-8 rounded-[2.5rem] bg-${brique.lightColor} border border-${brique.color}/10`}>
-            <h3 className={`text-sm font-bold uppercase tracking-widest text-${brique.color} mb-6`}>Bénéfices majeurs</h3>
+          <div className={`p-8 rounded-[2.5rem] ${variant.light} border ${variant.border}`}>
+            <h3 className={`text-sm font-bold uppercase tracking-widest ${variant.accent} mb-6`}>Bénéfices majeurs</h3>
             <ul className="space-y-5">
               {brique.benefits.map((benefit, i) => (
                 <li key={i} className="flex items-start space-x-3 text-slate-700">
-                  <div className={`w-6 h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0 shadow-sm`}>
-                    <svg className={`w-4 h-4 text-${brique.color}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7"></path></svg>
+                  <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                    <svg className={`w-4 h-4 ${variant.accent}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7"></path></svg>
                   </div>
                   <span className="text-sm font-semibold leading-snug">{benefit}</span>
                 </li>
@@ -145,8 +183,8 @@ const BriqueDetail: React.FC<BriqueDetailProps> = ({ brique, onBack }) => {
             </ul>
           </div>
           
-          <div className="p-10 rounded-[2.5rem] bg-slate-900 text-white">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Le positionnement</h3>
+          <div className="p-10 rounded-[2.5rem] bg-slate-900 text-white shadow-xl">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">Vision Stratégique</h3>
             <p className="text-lg font-light leading-relaxed italic">
               "{brique.context}"
             </p>
@@ -157,9 +195,9 @@ const BriqueDetail: React.FC<BriqueDetailProps> = ({ brique, onBack }) => {
       {brique.scenarios && brique.scenarios.length > 0 && (
         <section className="mb-32">
           <div className="text-center mb-16">
-             <span className="text-blue-600 font-bold tracking-widest text-xs uppercase mb-3 block">Histoires de Terrain</span>
-             <h2 className="text-4xl font-bold text-slate-900">Cas concrets d'utilisation</h2>
-             <p className="text-slate-500 mt-4 max-w-2xl mx-auto">Découvrez comment l'IA transforme concrètement le quotidien des équipes.</p>
+             <span className="text-blue-600 font-bold tracking-widest text-xs uppercase mb-3 block">Parcours Utilisateur</span>
+             <h2 className="text-4xl font-bold text-slate-900">Transformation Concrète</h2>
+             <p className="text-slate-500 mt-4 max-w-2xl mx-auto">Découvrez comment Orchestra Intelligence redéfinit les standards de l'accompagnement.</p>
           </div>
           
           <div className="space-y-8">
@@ -170,15 +208,14 @@ const BriqueDetail: React.FC<BriqueDetailProps> = ({ brique, onBack }) => {
         </section>
       )}
 
-      {/* Conditionally hide CTA for Brique 1 and 3 */}
       {brique.id === 2 && (
         <section className="bg-blue-600 rounded-[3rem] p-12 md:p-20 text-center text-white mb-20 shadow-2xl shadow-blue-200">
-          <h2 className="text-3xl md:text-5xl font-bold mb-8">Prêt à apaiser votre quotidien ?</h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-8">Modernisez votre coordination.</h2>
           <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto font-light">
-            Rejoignez les structures qui ont choisi de mettre la technologie au service de la sérénité de leurs équipes.
+            Découvrez comment Orchestra Intelligence peut apaiser votre gestion quotidienne.
           </p>
           <button className="bg-white text-blue-600 px-10 py-4 rounded-full font-bold text-lg hover:scale-105 active:scale-95 transition-all shadow-xl">
-            Échanger avec un conseiller
+            Demander une démonstration
           </button>
         </section>
       )}
